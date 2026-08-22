@@ -1,0 +1,168 @@
+ <!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Amos Barber Shop</title>
+
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        input,
+        select {
+            padding: 12px;
+            margin: 5px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .price-card {
+            border: 2px solid white;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 300px;
+            border-radius: 10px;
+        }
+
+        .shop-image {
+            width: 300px;
+            max-width: 90%;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to Amos Barber Shop</h1>
+
+    <img
+        src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c"
+        alt="Amos Barber Shop"
+        class="shop-image"
+    >
+
+    <p>Fresh cuts. Clean style. Great confidence.</p>
+
+    <h2>About Amos Barber Shop</h2>
+
+    <p>
+        We provide clean, stylish and affordable haircuts in Owerri.
+        Our goal is to make every customer leave looking fresh and confident.
+    </p>
+
+    <h2>Our Services</h2>
+
+    <div class="price-card">
+        <h3>Our Prices</h3>
+        <p>Haircut — NGN 1,000</p>
+        <p>Haircut and Beard — NGN 1,500</p>
+    </div>
+
+    <p>Owerri, Imo State</p>
+
+    <h2>Customer Reviews</h2>
+
+    <p>⭐️⭐️⭐️⭐️⭐️</p>
+    <p>"Great haircut and very clean work!"</p>
+    <p>— Happy Customer</p>
+
+    <p>⭐️⭐️⭐️⭐️⭐️</p>
+    <p>"Affordable price and excellent service."</p>
+    <p>— Happy Customer</p>
+
+    <h2>Opening Hours</h2>
+
+    <p>Monday – Saturday: 8:00 AM – 8:00 PM</p>
+    <p>Sunday: 4:00 PM – 8:00 PM</p>
+
+    <h2>Book a Haircut</h2>
+
+    <form onsubmit="sendBooking(); return false;">
+
+        <label>Your Name:</label><br>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <br><br>
+
+        <label>Phone Number:</label><br>
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <br><br>
+
+        <label>Choose Service:</label><br>
+
+        <select id="service">
+            <option>Haircut NGN 1,000</option>
+            <option>Haircut and Beard NGN 1,500</option>
+        </select>
+
+        <br><br>
+
+        <button
+            type="submit"
+            style="background-color: #25D366; color: white; font-weight: bold; border-radius: 8px;"
+        >
+            Book Now on WhatsApp
+        </button>
+
+        <br><br>
+
+        <a href="tel:07043546603">
+            <button type="button">
+                Call Us
+            </button>
+        </a>
+
+    </form>
+
+    <script>
+        function sendBooking() {
+
+            var name = document.getElementById("name").value;
+            var phone = document.getElementById("phone").value;
+            var service = document.getElementById("service").value;
+
+            var message =
+                "Hello Amos Barber Shop!%0A%0A" +
+                "Name: " + encodeURIComponent(name) + "%0A" +
+                "Phone: " + encodeURIComponent(phone) + "%0A" +
+                "Service: " + encodeURIComponent(service);
+
+            window.location.href =
+                "https://wa.me/2347060799113?text=" + message;
+        }
+    </script>
+
+</body>
+
+</html>
